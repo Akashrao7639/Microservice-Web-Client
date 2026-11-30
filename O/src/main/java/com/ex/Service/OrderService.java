@@ -2,15 +2,21 @@ package com.ex.Service;
 
 import com.ex.DTO.OrderResponse;
 import com.ex.DTO.ProductDTO;
+import com.ex.ResponseSummary.CartItemSummary;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Mono;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Service
 public class OrderService {
 
 
     private final WebClient webClient;
+
+    private List<OrderResponse> cartItems=new ArrayList<>();
 
     public OrderService(WebClient webClient){
 
@@ -35,11 +41,34 @@ public class OrderService {
                      response.setQuantity(quantity);
                      response.setTotalAmount(productDTO.getPrice()*quantity);
 
+                     cartItems.add(response);
                      return response;
                  });
 
 
 
     }
+
+    public CartItemSummary getCartItem(){
+
+        CartItemSummary cartItemSummary=new CartItemSummary();
+
+        if(! cartItems.isEmpty()) {
+            cartItemSummary.setOrderId(cartItems.getFirst().getOrderId());
+            cartItemSummary.setCartItem(cartItems);
+            double totalAmount = cartItems
+                    .stream()
+                    .map(OrderResponse::getTotalAmount)
+                    .mapToDouble(price -> price)
+                    .sum();
+            cartItemSummary.setTotalAmount(totalAmount);
+
+        }
+
+            return cartItemSummary;
+
+    }
+
+
 
 }

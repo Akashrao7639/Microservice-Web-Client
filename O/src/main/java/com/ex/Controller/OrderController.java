@@ -1,11 +1,14 @@
 package com.ex.Controller;
 
 import com.ex.DTO.OrderResponse;
+import com.ex.ResponseSummary.CartItemSummary;
 import com.ex.Service.OrderService;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import reactor.core.publisher.Mono;
+
+import java.util.List;
 
 @Controller
 @ResponseBody
@@ -25,4 +28,15 @@ public class OrderController {
 
        return     orderService.createOrder(productId,quantity);
     }
+
+
+
+
+    @GetMapping("/cartItems")
+    public CartItemSummary getCartItem(){
+
+        return orderService.getCartItem();
+    }
+
 }
+
