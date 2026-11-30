@@ -1,0 +1,28 @@
+package com.ex.Controller;
+
+import com.ex.DTO.OrderResponse;
+import com.ex.Service.OrderService;
+import org.springframework.core.annotation.Order;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.*;
+import reactor.core.publisher.Mono;
+
+@Controller
+@ResponseBody
+@RequestMapping("/order")
+public class OrderController {
+
+
+    private final OrderService orderService;
+
+    public OrderController(OrderService orderService){
+
+        this.orderService=orderService;
+    }
+
+    @GetMapping
+    public Mono<OrderResponse> createOrder(@RequestParam Integer productId, @RequestParam Integer quantity) {
+
+       return     orderService.createOrder(productId,quantity);
+    }
+}
