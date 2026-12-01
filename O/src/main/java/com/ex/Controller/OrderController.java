@@ -1,6 +1,7 @@
 package com.ex.Controller;
 
 import com.ex.DTO.OrderResponse;
+import com.ex.DTO.ProductDTO;
 import com.ex.ResponseSummary.CartItemSummary;
 import com.ex.Service.OrderService;
 import org.springframework.core.annotation.Order;
@@ -37,6 +38,31 @@ public class OrderController {
 
         return orderService.getCartItem();
     }
+
+
+    @GetMapping("/All")
+    public List<ProductDTO> getAllProduct(){
+
+        return  orderService.getAllProduct();
+    }
+
+
+
+
+    @PostMapping
+    public ProductDTO saveProduct(@RequestBody ProductDTO productDTO){
+
+        return orderService.saveProduct(productDTO);
+    }
+
+
+    @PutMapping
+    public ProductDTO updateProduct(@PathVariable int productId,@RequestBody ProductDTO newResource){
+
+                return orderService.updateProduct(productId,newResource);
+    }
+
+
 
 }
 

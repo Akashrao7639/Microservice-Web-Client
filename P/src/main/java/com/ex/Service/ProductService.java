@@ -35,6 +35,13 @@ public class ProductService {
         return productList;
     }
 
+
+    public Product saveProduct(Product newProduct) {
+
+        productList.add(newProduct);
+        return newProduct;
+    }
+
     public Product update(int productId, Product newResource){
 
                  Product existProduct=  getById(productId);
@@ -58,6 +65,7 @@ public class ProductService {
                  "product not found !"+productId;
 
     }
+
 
 
 }

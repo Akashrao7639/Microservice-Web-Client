@@ -32,6 +32,12 @@ public class ProductController {
       return   productService.getAllProducts();
     }
 
+    @PostMapping
+    public Product saveProduct(@RequestBody Product product){
+
+       return productService.saveProduct(product);
+    }
+
     @PutMapping("/{id}")
     public Product update(@PathVariable int productId, @RequestBody Product newResource){
 

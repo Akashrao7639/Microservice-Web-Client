@@ -69,6 +69,44 @@ public class OrderService {
 
     }
 
+    public List<ProductDTO> getAllProduct(){
+
+       return   webClient.get()
+                .uri("/product")
+                .retrieve()
+                .bodyToFlux(ProductDTO.class)
+                .collectList()
+                .block();
+
+
+
+
+    }
+
+
+    public ProductDTO saveProduct(ProductDTO productDTO){
+
+
+       return webClient.post()
+                .uri("/product")
+                .bodyValue(productDTO)
+                .retrieve()
+                .bodyToMono(ProductDTO.class)
+                .block();
+    }
+
+
+    public ProductDTO updateProduct(int productId,ProductDTO newResource){
+
+       return   webClient.put()
+                 .uri("/product/{id}",productId)
+                 .bodyValue(newResource)
+                 .retrieve()
+                 .bodyToMono(ProductDTO.class)
+                 .block();
+
+    }
+
 
 
 }
