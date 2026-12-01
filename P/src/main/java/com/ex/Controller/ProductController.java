@@ -32,7 +32,7 @@ public class ProductController {
       return   productService.getAllProducts();
     }
 
-    @PutMapping
+    @PutMapping("/{id}")
     public Product update(@PathVariable int productId, @RequestBody Product newResource){
 
 
@@ -40,12 +40,11 @@ public class ProductController {
     }
 
 
-    @DeleteMapping
+    @DeleteMapping("/{id}")
     public String delete( @PathVariable int productId){
 
         return productService.delete(productId);
     }
-
 
 
 
