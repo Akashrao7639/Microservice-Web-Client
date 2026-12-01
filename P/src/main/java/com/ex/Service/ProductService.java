@@ -34,4 +34,30 @@ public class ProductService {
 
         return productList;
     }
+
+    public Product update(int productId, Product newResource){
+
+                 Product existProduct=  getById(productId);
+                 if(existProduct==null){
+                     throw  new RuntimeException("Product id notfound !");
+                 }
+                 existProduct.setProductName(newResource.getProductName());
+                 existProduct.setPrice(newResource.getPrice());
+                 return existProduct;
+    }
+
+
+    public String delete(int productId){
+
+
+     boolean  result=      productList.removeIf(product -> {
+
+             return    product.getProductId()==productId;
+           });
+        return   result ? "data removed SuccessFully":
+                 "product not found !"+productId;
+
+    }
+
+
 }
