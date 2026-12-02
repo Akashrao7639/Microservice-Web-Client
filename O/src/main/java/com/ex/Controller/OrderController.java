@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import reactor.core.publisher.Mono;
 
 import java.util.List;
+import java.util.Map;
 
 @Controller
 @ResponseBody
@@ -60,6 +61,20 @@ public class OrderController {
     public ProductDTO updateProduct(@PathVariable int productId,@RequestBody ProductDTO newResource){
 
                 return orderService.updateProduct(productId,newResource);
+    }
+
+
+    @PatchMapping("/{id}")
+    public ProductDTO patchUpdate(@PathVariable("id") int productId, @RequestBody Map<String,Object> newResource){
+
+        return orderService.patchUpdate(productId,newResource);
+    }
+
+
+    @DeleteMapping("/{id}")
+    public String deleteProduct(@PathVariable("id") int productId){
+
+        return  orderService.deleteProduct(productId);
     }
 
 

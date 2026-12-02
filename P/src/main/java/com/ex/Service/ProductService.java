@@ -3,8 +3,10 @@ package com.ex.Service;
 import com.ex.Entity.Product;
 import org.springframework.stereotype.Service;
 
+import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class ProductService {
@@ -16,7 +18,7 @@ public class ProductService {
         productList.add(new Product(1121,"laptop",34000));
         productList.add(new Product(1122,"mobile",10000));
         productList.add(new Product(1123,"monitor",6500));
-        productList.add(new Product(1124,"key bord",300));
+        productList.add(new Product(1124,"keyboard",300));
         productList.add(new Product(1125,"mouse",250));
 
 
@@ -63,6 +65,23 @@ public class ProductService {
            });
         return   result ? "data removed SuccessFully":
                  "product not found !"+productId;
+
+    }
+
+    public Product patchUpdate(int productId, Map<String,Object> newResource){
+
+
+        Product existProduct =getById(productId);
+       if(  newResource.containsKey("productName")){
+
+           existProduct.setProductName( newResource.get("productName").toString());
+       }
+       if(newResource.containsKey("price")){
+
+           existProduct.setPrice( ((Number) newResource.get("price")).doubleValue());
+       }
+
+       return existProduct;
 
     }
 

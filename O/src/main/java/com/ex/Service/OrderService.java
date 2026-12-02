@@ -9,6 +9,7 @@ import reactor.core.publisher.Mono;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class OrderService {
@@ -108,5 +109,28 @@ public class OrderService {
     }
 
 
+    public ProductDTO patchUpdate(int productId, Map<String ,Object> newResource){
+
+
+        return    webClient.patch()
+                   .uri("/product/{id}",productId)
+                   .bodyValue(newResource)
+                   .retrieve()
+                   .bodyToMono(ProductDTO.class)
+                   .block();
+    }
+
+
+    public String deleteProduct(int productId){
+
+
+          return webClient.delete()
+                  .uri("/product/{id}",productId)
+                  .retrieve()
+                  .bodyToMono(String.class)
+                  .block();
+
+
+    }
 
 }

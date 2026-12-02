@@ -6,6 +6,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @Controller
 @RequestMapping("/product")
@@ -39,7 +40,7 @@ public class ProductController {
     }
 
     @PutMapping("/{id}")
-    public Product update(@PathVariable int productId, @RequestBody Product newResource){
+    public Product update(@PathVariable("id") int productId, @RequestBody Product newResource){
 
 
         return productService.update(productId,newResource);
@@ -47,10 +48,22 @@ public class ProductController {
 
 
     @DeleteMapping("/{id}")
-    public String delete( @PathVariable int productId){
+    public String delete( @PathVariable("id") int productId){
 
         return productService.delete(productId);
     }
+
+
+    @PatchMapping("/{id}")
+    public Product patchUpdate( @PathVariable("id") int productId, @RequestBody Map<String,Object> newResource){
+
+      return    productService.patchUpdate(productId,newResource);
+    }
+
+
+
+
+
 
 
 
